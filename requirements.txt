@@ -1,0 +1,15 @@
+# Core Data Processing Libraries
+numpy>=1.22.0
+pandas>=1.4.0
+
+# Machine Learning & Metrics
+scikit-learn>=1.0.0
+lightgbm>=4.0.0
+
+# Configurations & Serialization
+pyyaml>=6.0
+joblib>=1.1.0
+
+# Visualization (for notebook diagnostics)
+matplotlib>=3.5.0
+seaborn>=0.11.0

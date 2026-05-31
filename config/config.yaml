@@ -1,0 +1,41 @@
+paths:
+  raw_data: "data/raw/athlete_recovery_synthetic.csv"
+  processed_data: "data/processed/clean_fitness_data.csv"
+  json_model: "models/tuned_lgbm_model.json"
+
+features:
+  numerical:
+    - 'Age'
+    - 'Training_Duration_Min'
+    - 'Training_Intensity'
+    - 'Sleep_Duration_Hours'
+    - 'Caffeine_Intake_mg'
+    - 'Resting_Heart_Rate'
+    - 'HRV_ms'
+    - 'Mood_Score'
+    - 'Muscle_Soreness'
+    - 'Energy_Level'
+    - 'Recovery_Score'
+    - 'Training_Type_Cardio'
+    - 'Training_Type_HIIT'
+    - 'Training_Type_Strength'
+    - 'Training_Type_Yoga'
+    - 'Bio_Strain_Index'
+    - 'Gender'
+  target: 'Stress_Level'
+
+model_parameters:
+  n_estimators: 300
+  learning_rate: 0.02
+  max_depth: 4
+  num_leaves: 15
+  min_child_samples: 40
+  colsample_bytree: 0.5
+  extra_trees: true
+
+inference:
+  high_stress_threshold: 0.40  # Your optimized recall sweet spot!
+  labels_mapping:
+    0: "Low"
+    1: "Medium"
+    2: "High"
